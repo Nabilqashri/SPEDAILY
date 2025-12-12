@@ -1,0 +1,10 @@
+<?php
+require 'auth.php'; require 'db.php';
+$ic = $_GET['ic'] ?? '';
+if ($ic) {
+  $r = $conn->query("SELECT profile_pic FROM staff WHERE ic='".$conn->real_escape_string($ic)."'")->fetch_assoc();
+  if ($r && !empty($r['profile_pic']) && file_exists($r['profile_pic'])) unlink($r['profile_pic']);
+  $stmt = $conn->prepare('DELETE FROM staff WHERE ic=?'); $stmt->bind_param('s',$ic); $stmt->execute();
+}
+header('Location: staff.php'); exit();
+?>
